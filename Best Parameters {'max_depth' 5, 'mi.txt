@@ -1,0 +1,59 @@
+Best Parameters: {'max_depth': 5, 'min_samples_split': 10, 'n_estimators': 300}
+Best Parameters: {'max_depth': 10, 'min_samples_split': 2, 'n_estimators': 100}
+Best Parameters: {'max_depth': 15, 'min_samples_split': 5, 'n_estimators': 300}
+Best Parameters: {'max_depth': 10, 'min_samples_split': 10, 'n_estimators': 200}
+Best Parameters: {'max_depth': 10, 'min_samples_split': 2, 'n_estimators': 200}
+
+
+
+xgboost
+Best Parameters: {'colsample_bytree': 0.8, 'learning_rate': 0.05, 'max_depth': 3, 'min_child_weight': 1, 'n_estimators': 600, 'subsample': 1.0}
+
+
+random forest
+
+Amoxicillin 500mg: 0
+Best Parameters: {'max_depth': 15, 'min_samples_split': 2, 'n_estimators': 200}
+Best Score (MAE): 64.14304894831498
+
+Atorvastatin 20mg: 1
+Best Parameters: {'max_depth': 5, 'min_samples_split': 10, 'n_estimators': 300}
+Best Score (MAE): 73.84120801924375
+
+Insulin Glargine 10ml: 2
+Best Parameters: {'max_depth': 15, 'min_samples_split': 10, 'n_estimators': 100}
+Best Score (MAE): 58.10547900897535
+
+Surgical Gloves Box: 3
+Best Parameters: {'max_depth': 5, 'min_samples_split': 10, 'n_estimators': 100}
+Best Score (MAE): 68.06949505450837
+
+Surgical Masks Box: 4
+Best Parameters: {'max_depth': 15, 'min_samples_split': 2, 'n_estimators': 100}
+Best Score (MAE): 67.1368623426382
+
+
+LGBM
+
+Amoxicillin 500mg: 0
+Best Parameters: {'colsample_bytree': 1.0, 'learning_rate': 0.01, 'max_depth': -1, 'min_child_samples': 20, 'n_estimators': 100, 'num_leaves': 15, 'subsample': 0.8}
+Best Score (MAE): 66.97231629076614
+
+Atorvastatin 20mg: 1
+Best Parameters: {'colsample_bytree': 0.8, 'learning_rate': 0.01, 'max_depth': -1, 'min_child_samples': 10, 'n_estimators': 100, 'num_leaves': 15, 'subsample': 0.8}
+Best Score (MAE): 75.12125256424083
+
+Insulin Glargine 10ml: 2
+Best Parameters: {'colsample_bytree': 1.0, 'learning_rate': 0.01, 'max_depth': -1, 'min_child_samples': 10, 'n_estimators': 200, 'num_leaves': 15, 'subsample': 0.8}
+Best Score (MAE): 64.11369113141687
+
+Surgical Gloves Box: 3
+Best Parameters: {'colsample_bytree': 1.0, 'learning_rate': 0.01, 'max_depth': -1, 'min_child_samples': 10, 'n_estimators': 100, 'num_leaves': 15, 'subsample': 0.8}
+Best Score (MAE): 71.05503477267318
+
+Surgical Masks Box: 4
+Best Parameters: {'colsample_bytree': 1.0, 'learning_rate': 0.01, 'max_depth': -1, 'min_child_samples': 20, 'n_estimators': 300, 'num_leaves': 15, 'subsample': 0.8}
+Best Score (MAE): 69.88415638982521
+
+
+
