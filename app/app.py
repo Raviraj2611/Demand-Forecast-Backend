@@ -1,6 +1,8 @@
+import base64
 import string
 from fastapi import FastAPI
 from typing import Optional
+from matplotlib.ticker import MaxNLocator
 import pandas as pd
 from pydantic import BaseModel
 from sklearn.preprocessing import LabelEncoder
@@ -21,7 +23,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.feature_selection import SelectFromModel
-from scipy import stats
+import io
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
@@ -238,6 +240,7 @@ def calculation_logic(input1: str, input2: str):
     roll_mean_7=None
     roll_std_7=None
     total_count=0
+    my_dict = {}
 
     for i in range(no_of_weeks):
         for j in range(7):
@@ -274,11 +277,62 @@ def calculation_logic(input1: str, input2: str):
         roll_std_7_average = np.float64(sum(roll_std_7_values) / len(roll_std_7_values))
         pred=prediction_model(flu_index_average, season_average, week_of_the_month_max,month_of_the_year_max,lag_1_average,lag_7_average,roll_mean_7_average,roll_std_7_average,input1,i)    
         output1=pred*7
+        if not my_dict:
+            my_dict[month_of_the_year_max]=output1
+        else:
+            if month_of_the_year_max in my_dict:
+                my_dict[month_of_the_year_max]=my_dict[month_of_the_year_max]+output1
+            else:
+                my_dict[month_of_the_year_max]=output1
         total_count=total_count+output1
-    return total_count, total_count*price_look_up(input1)
+    print("Monthly Breakdown:", my_dict)
+    return my_dict,total_count, total_count*price_look_up(input1)
 
 @app.get("/predict")
 async def process_data(input1: str, input2: str):
-    output1, output2 = calculation_logic(input1, int(input2))
+    my_dict,output1, output2 = calculation_logic(input1, int(input2))
+    fig, ax = plt.subplots()
+    my_list_int = [int(value) for value in list(my_dict.keys())]
+    x_labels = [0] + my_list_int
+    y_values = [0] + list(my_dict.values())
+    fig, ax = plt.subplots(figsize=(8, 4))
+
+    x_positions = range(len(x_labels))
+
+    bars = ax.bar(x_positions, y_values, width=0.6, color='skyblue')
+    ax.set_title(f"{input1} Forecast")
+    ax.set_xlabel('Month of Year') 
+    ax.set_ylabel('Units required') 
+
+    ax.set_xlim(0, len(x_labels))
+
+    
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+
+    ax.set_xticks(x_positions)
+    ax.set_xticklabels(x_labels, rotation=45, ha='right')
+
+    ax.set_ylim(0, max(y_values) * 1.1)
+    for bar in bars:
+        height = bar.get_height()
+        if height != 0:
+            ax.text(
+                bar.get_x() + bar.get_width() / 2, 
+                height + 100, 
+                f'{int(height)}', 
+                ha='center',
+                va='bottom', 
+                fontsize=10, 
+                color='black'
+            )
+
+
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", bbox_inches="tight")
+    plt.close(fig)
+
+    img_base64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+    
     print(f"Output1: {output1}, Output2: {output2}")
-    return {"output1": int(output2), "output2": int(output1)}
+    return {"output1": int(output2), "output2": int(output1),"image": f"data:image/png;base64,{img_base64}"}
